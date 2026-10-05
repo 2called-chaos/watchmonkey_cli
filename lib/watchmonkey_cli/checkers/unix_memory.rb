@@ -31,7 +31,7 @@ module WatchmonkeyCli
             chunks = line.split(":").map(&:strip)
             r[chunks[0]] = chunks[1].to_i
           end
-          r["free"] = ((r["MemFree"].to_i + r["Buffers"].to_i + r["Cached"].to_i) / r["MemTotal"].to_f * 100).round(2)
+          r["free"] = (r["MemAvailable"].to_i / r["MemTotal"].to_f * 100).round(2)
         end
       end
     end
