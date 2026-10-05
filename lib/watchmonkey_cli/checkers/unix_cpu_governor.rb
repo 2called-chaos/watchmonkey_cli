@@ -4,7 +4,9 @@ module WatchmonkeyCli
       self.checker_name = "unix_cpu_governor"
 
       def enqueue host, opts = {}
-        opts = { expect: "performance" }.merge(opts)
+        opts = {
+          expect: "performance",
+        }.merge(self.class.default_options, opts)
         host = app.fetch_connection(:loopback, :local) if !host || host == :local
         host = app.fetch_connection(:ssh, host) if host.is_a?(Symbol)
         app.enqueue(self, host, opts)

@@ -4,7 +4,11 @@ module WatchmonkeyCli
       self.checker_name = "mysql_replication"
 
       def enqueue host, opts = {}
-        opts = { host: "127.0.0.1", user: "root", sbm_threshold: 60 }.merge(opts)
+        opts = {
+          host: "127.0.0.1",
+          user: "root",
+          sbm_threshold: 60,
+        }.merge(self.class.default_options, opts)
         host = app.fetch_connection(:loopback, :local) if !host || host == :local
         host = app.fetch_connection(:ssh, host) if host.is_a?(Symbol)
         app.enqueue(self, host, opts)

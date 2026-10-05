@@ -4,7 +4,9 @@ module WatchmonkeyCli
       self.checker_name = "unix_file_exists"
 
       def enqueue host, file, opts = {}
-        opts = { message: "File #{file} does not exist!" }.merge(opts)
+        opts = {
+          message: "File #{file} does not exist!",
+        }.merge(self.class.default_options, opts)
         host = app.fetch_connection(:loopback, :local) if !host || host == :local
         host = app.fetch_connection(:ssh, host) if host.is_a?(Symbol)
         app.enqueue(self, host, file, opts)

@@ -4,7 +4,10 @@ module WatchmonkeyCli
       self.checker_name = "udp_port"
 
       def enqueue host, port, opts = {}
-        opts = { message: "Port #{port} (UDP) is not reachable!", timeout: 2 }.merge(opts)
+        opts = {
+          message: "Port #{port} (UDP) is not reachable!",
+          timeout: 2,
+        }.merge(self.class.default_options, opts)
         host = app.fetch_connection(:loopback, :local) if !host || host == :local
         host = app.fetch_connection(:ssh, host) if host.is_a?(Symbol)
         app.enqueue(self, host, port, opts)

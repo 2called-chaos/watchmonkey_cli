@@ -4,7 +4,9 @@ module WatchmonkeyCli
       self.checker_name = "unix_load"
 
       def enqueue host, opts = {}
-        opts = { limits: [4, 2, 1.5] }.merge(opts)
+        opts = {
+          limits: [4, 2, 1.5],
+        }.merge(self.class.default_options, opts)
         host = app.fetch_connection(:loopback, :local) if !host || host == :local
         host = app.fetch_connection(:ssh, host) if host.is_a?(Symbol)
         app.enqueue(self, host, opts)

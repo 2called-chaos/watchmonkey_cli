@@ -4,7 +4,11 @@ module WatchmonkeyCli
       self.checker_name = "ssl_expiration"
 
       def enqueue page, opts = {}
-        opts = { threshold: 28.days, verify: true, timeout: 20 }.merge(opts)
+        opts = {
+          threshold: 28.days,
+          verify: true,
+          timeout: 20,
+        }.merge(self.class.default_options, opts)
         app.enqueue(self, page, opts)
       end
 

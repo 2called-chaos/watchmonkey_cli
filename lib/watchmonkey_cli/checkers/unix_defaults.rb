@@ -5,7 +5,13 @@ module WatchmonkeyCli
 
       def enqueue host, opts = {}
         return if app.running? # we only ever want to run this once to spawn sub checkers
-        opts = { unix_load: {}, unix_memory: {}, unix_df: {}, unix_mdadm: {}, unix_cpu_governor: {} }.merge(opts)
+        opts = {
+          unix_load: {},
+          unix_memory: {},
+          unix_df: {},
+          unix_mdadm: {},
+          unix_cpu_governor: {},
+        }.merge(self.class.default_options, opts)
 
         host = app.fetch_connection(:loopback, :local) if !host || host == :local
         host = app.fetch_connection(:ssh, host) if host.is_a?(Symbol)

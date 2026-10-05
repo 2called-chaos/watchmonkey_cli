@@ -33,6 +33,14 @@ module WatchmonkeyCli
       @max_retry = num
     end
 
+    def self.default_options
+      @default_options ||= {}
+    end
+
+    def self.default_options= val
+      @default_options = val
+    end
+
     module AppHelper
       def init_checkers!
         @checkers = {}

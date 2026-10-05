@@ -4,7 +4,7 @@ module WatchmonkeyCli
       self.checker_name = "ftp_availability"
 
       def enqueue host, opts = {}
-        opts = {}.merge(opts)
+        opts = {}.merge(self.class.default_options, opts)
         app.enqueue(self, host, opts)
       end
 
