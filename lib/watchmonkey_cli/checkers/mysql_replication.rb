@@ -28,7 +28,7 @@ module WatchmonkeyCli
         io  = result.data["Slave_IO_Running"]
         sql = result.data["Slave_SQL_Running"]
         sbm = result.data["Seconds_Behind_Master"]
-        pres = io.nil? && sql.nil? ? "\n\t#{res}" : ""
+        pres = io.nil? && sql.nil? ? "\n\t#{result.result}" : ""
 
         if !io && !sql
           result.error! "MySQL replication is offline (IO=#{io},SQL=#{sql})#{pres}"
